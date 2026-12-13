@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toggle Panel</title>
+
+    <style>
+        .panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .panel.open {
+            max-height: 300px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="toggle">Toggle Panel</button>
+
+    <div id="panel" class="panel">
+        <p>Hello! This is the hidden panel.</p>
+        <p>Click the button to hide or show this content.</p>
+    </div>
+
+    <script>
+        const toggleBtn = document.querySelector("#toggle");
+        const panel = document.querySelector("#panel");
+
+        toggleBtn.addEventListener("click", () => {
+            panel.classList.toggle("open");
+        });
+    </script>
+
+</body>
+</html>

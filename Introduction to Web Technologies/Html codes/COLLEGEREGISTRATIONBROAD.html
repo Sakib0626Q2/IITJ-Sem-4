@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Student Registration Form</title>
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form>
+
+        <!-- Full Name -->
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your full name"
+               required>
+
+        <br><br>
+
+
+        <!-- Username -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username"
+               placeholder="Enter username"
+               minlength="3"
+               maxlength="20"
+               required>
+
+        <br><br>
+
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"
+               placeholder="example@gmail.com"
+               required>
+
+        <br><br>
+
+
+        <!-- Phone -->
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="10-digit number"
+               pattern="[0-9]{10}"
+               required>
+
+        <br><br>
+
+
+        <!-- Password -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"
+               minlength="8"
+               required>
+
+        <br><br>
+
+
+        <!-- Date of Birth -->
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+
+        <br><br>
+
+
+        <!-- Gender -->
+        <label>Gender:</label>
+
+        <input type="radio" id="male" name="gender" value="Male">
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label>
+
+        <input type="radio" id="other" name="gender" value="Other">
+        <label for="other">Other</label>
+
+        <br><br>
+
+
+        <!-- Department -->
+        <label for="department">Department:</label>
+
+        <select id="department" name="department" required>
+            <option value="">-- Select Department --</option>
+            <option value="ai">Artificial Intelligence</option>
+            <option value="ds">Data Science</option>
+            <option value="cs">Computer Science</option>
+            <option value="it">Information Technology</option>
+            <option value="ece">Electronics</option>
+        </select>
+
+        <br><br>
+
+
+        <!-- Semester -->
+        <label for="semester">Semester:</label>
+
+        <select id="semester" name="semester">
+            <option value="">-- Select Semester --</option>
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+            <option>Semester 7</option>
+            <option>Semester 8</option>
+        </select>
+
+        <br><br>
+
+
+        <!-- Subjects -->
+        <label for="subject">Favorite Subject:</label>
+
+        <select id="subject" name="subject">
+            <option>Machine Learning</option>
+            <option>Artificial Intelligence</option>
+            <option>Data Science</option>
+            <option>Programming</option>
+            <option>Database</option>
+            <option>Web Development</option>
+        </select>
+
+        <br><br>
+
+
+        <!-- Interests -->
+        <label>Interests:</label>
+
+        <br>
+
+        <input type="checkbox" id="coding" name="interest" value="Coding">
+        <label for="coding">Coding</label>
+
+        <input type="checkbox" id="ai" name="interest" value="AI">
+        <label for="ai">AI</label>
+
+        <input type="checkbox" id="sports" name="interest" value="Sports">
+        <label for="sports">Sports</label>
+
+        <input type="checkbox" id="music" name="interest" value="Music">
+        <label for="music">Music</label>
+
+        <input type="checkbox" id="reading" name="interest" value="Reading">
+        <label for="reading">Reading</label>
+
+        <br><br>
+
+
+        <!-- Country -->
+        <label for="country">Country:</label>
+
+        <select id="country" name="country">
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Germany</option>
+            <option>Japan</option>
+        </select>
+
+        <br><br>
+
+
+        <!-- State -->
+        <label for="state">State:</label>
+
+        <input type="text" id="state" name="state"
+               placeholder="Enter your state">
+
+        <br><br>
+
+
+        <!-- Address -->
+        <label for="address">Address:</label>
+
+        <br>
+
+        <textarea id="address"
+                  name="address"
+                  rows="4"
+                  cols="50"
+                  placeholder="Enter your complete address"></textarea>
+
+        <br><br>
+
+
+        <!-- Pincode -->
+        <label for="pincode">Pincode:</label>
+
+        <input type="text"
+               id="pincode"
+               name="pincode"
+               pattern="[0-9]{6}"
+               placeholder="6-digit pincode">
+
+        <br><br>
+
+
+        <!-- Age -->
+        <label for="age">Age:</label>
+
+        <input type="number"
+               id="age"
+               name="age"
+               min="16"
+               max="100">
+
+        <br><br>
+
+
+        <!-- Height -->
+        <label for="height">Height (cm):</label>
+
+        <input type="number"
+               id="height"
+               name="height"
+               min="50"
+               max="250">
+
+        <br><br>
+
+
+        <!-- Website -->
+        <label for="website">Personal Website:</label>
+
+        <input type="url"
+               id="website"
+               name="website"
+               placeholder="https://example.com">
+
+        <br><br>
+
+
+        <!-- GitHub -->
+        <label for="github">GitHub Profile:</label>
+
+        <input type="url"
+               id="github"
+               name="github"
+               placeholder="https://github.com/username">
+
+        <br><br>
+
+
+        <!-- LinkedIn -->
+        <label for="linkedin">LinkedIn Profile:</label>
+
+        <input type="url"
+               id="linkedin"
+               name="linkedin"
+               placeholder="https://linkedin.com/in/username">
+
+        <br><br>
+
+
+        <!-- Favorite Color -->
+        <label for="color">Favorite Color:</label>
+
+        <input type="color"
+               id="color"
+               name="color">
+
+        <br><br>
+
+
+        <!-- Study Hours -->
+        <label for="hours">Daily Study Hours:</label>
+
+        <input type="range"
+               id="hours"
+               name="hours"
+               min="0"
+               max="15"
+               value="5">
+
+        <br><br>
+
+
+        <!-- Appointment Time -->
+        <label for="time">Preferred Meeting Time:</label>
+
+        <input type="time"
+               id="time"
+               name="time">
+
+        <br><br>
+
+
+        <!-- Month -->
+        <label for="month">Admission Month:</label>
+
+        <input type="month"
+               id="month"
+               name="month">
+
+        <br><br>
+
+
+        <!-- Week -->
+        <label for="week">Preferred Study Week:</label>
+
+        <input type="week"
+               id="week"
+               name="week">
+
+        <br><br>
+
+
+        <!-- Date and Time -->
+        <label for="datetime">Registration Date & Time:</label>
+
+        <input type="datetime-local"
+               id="datetime"
+               name="datetime">
+
+        <br><br>
+
+
+        <!-- File Upload -->
+        <label for="resume">Upload Resume:</label>
+
+        <input type="file"
+               id="resume"
+               name="resume"
+               accept=".pdf,.doc,.docx">
+
+        <br><br>
+
+
+        <!-- Profile Photo -->
+        <label for="photo">Profile Photo:</label>
+
+        <input type="file"
+               id="photo"
+               name="photo"
+               accept="image/*">
+
+        <br><br>
+
+
+        <!-- Search -->
+        <label for="search">Search:</label>
+
+        <input type="search"
+               id="search"
+               name="search"
+               placeholder="Search something...">
+
+        <br><br>
+
+
+        <!-- Comments -->
+        <label for="comments">Comments:</label>
+
+        <br>
+
+        <textarea id="comments"
+                  name="comments"
+                  rows="5"
+                  cols="50"
+                  placeholder="Write your comments..."></textarea>
+
+        <br><br>
+
+
+        <!-- Terms -->
+        <input type="checkbox"
+               id="terms"
+               name="terms"
+               required>
+
+        <label for="terms">
+            I agree to the Terms and Conditions
+        </label>
+
+        <br><br>
+
+
+        <!-- Newsletter -->
+        <input type="checkbox"
+               id="newsletter"
+               name="newsletter">
+
+        <label for="newsletter">
+            Subscribe to newsletter
+        </label>
+
+        <br><br>
+
+
+        <!-- Submit -->
+        <button type="submit">
+            Register
+        </button>
+
+        <!-- Reset -->
+        <button type="reset">
+            Reset
+        </button>
+
+    </form>
+
+</body>
+</html>

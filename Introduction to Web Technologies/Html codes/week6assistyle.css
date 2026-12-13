@@ -1,0 +1,25 @@
+/* ID Selector */
+#first {
+    background-color: seagreen;
+}
+
+/* Class Selector */
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: royalblue;
+}
+
+/* Class Selector */
+.orange {
+    background-color: orange;
+}
+
+/* Optional styling so the first and orange tiles are visible */
+#first,
+.orange {
+    width: 100px;
+    height: 100px;
+    margin: 20px;
+}

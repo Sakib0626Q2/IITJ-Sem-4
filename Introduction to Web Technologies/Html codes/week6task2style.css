@@ -1,0 +1,48 @@
+/* Child Combinator
+   Targets only <p> elements that are direct children of <article>
+*/
+article > p {
+    font-size: 16px;
+}
+
+
+/* Adjacent Sibling Combinator
+   Targets only the first <p> immediately after <h3>
+*/
+h3 + p {
+    font-weight: bold;
+}
+
+
+/* Attribute Substring Selector
+   Targets links whose href ends with .pdf
+*/
+a[href$=".pdf"] {
+    background-image: url("pdf-icon.png");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 18px 18px;
+    padding-right: 24px;
+}
+
+
+/* Specificity examples */
+
+article p {
+    color: black;
+}
+
+article div > p {
+    color: purple;
+}
+
+.highlight p {
+    color: blue;
+}
+
+#main-content p {
+    color: green;
+}
+
+
+/* Inline style in HTML will override all of the above */

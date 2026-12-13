@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <form>
+
+        <p>
+            <label for="phone">Phone Number:</label>
+            <input type="tel"
+                   id="phone"
+                   name="phone"
+                   pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                   placeholder="123-456-7890">
+        </p>
+
+        <p>
+            <label for="email">Email:</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="user@example.com">
+        </p>
+
+        <p>
+            <label for="bio">Biography:</label>
+            <textarea id="bio"
+                      name="bio"
+                      rows="4"
+                      cols="40"
+                      placeholder="Enter bio..."></textarea>
+        </p>
+
+        <p>
+            <label for="destination">Preferred Destination:</label>
+            <input type="text"
+                   id="destination"
+                   name="destination"
+                   list="destinations">
+
+            <datalist id="destinations">
+                <option value="Paris">
+                <option value="Tokyo">
+                <option value="New York">
+            </datalist>
+        </p>
+
+        <input type="reset" value="Clear">
+        <input type="submit" value="Save Profile">
+
+    </form>
+
+</body>
+</html>

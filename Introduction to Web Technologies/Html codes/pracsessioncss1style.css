@@ -1,0 +1,12 @@
+/* CSS panel */
+p {
+    color: #333;
+}
+
+.highlight {
+    color: teal;
+}
+
+#notice {
+    font-weight: bold;
+}

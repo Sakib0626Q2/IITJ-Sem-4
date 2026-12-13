@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cascade Conflict Resolution</title>
+
+    <link rel="stylesheet" href="week6.css">
+</head>
+
+<body>
+
+    <p>This text is not within a p element.</p>
+
+    <h1>Reviews</h1>
+
+    <div>
+        <p>By Ricardo on <time>2016-05-23</time></p>
+        <p>Easy on the HDR buddy.</p>
+        This text is not within a p element.
+    </div>
+
+    <hr>
+
+    <div>
+        <p>By Susan on <time>2016-11-18</time></p>
+        <p>I love Central Park.</p>
+    </div>
+
+    <hr>
+
+    <div>
+        <p class="last">By Dave on <time>2016-11-24</time></p>
+        <p class="last" id="verylast">Thanks for posting.</p>
+    </div>
+
+    <hr>
+
+</body>
+</html>

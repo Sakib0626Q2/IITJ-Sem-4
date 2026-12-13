@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consultation Registration</title>
+</head>
+<body>
+
+<form action="process.php" method="post">
+
+    <fieldset>
+        <legend>Participant Details</legend>
+
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" required>
+        <br><br>
+
+        <label for="userpass">Password:</label>
+        <input type="password" id="userpass" name="userpass" required>
+        <br><br>
+
+        <label>Membership Status:</label>
+        <input type="radio" id="standard" name="membership" value="Standard">
+        <label for="standard">Standard</label>
+
+        <input type="radio" id="premium" name="membership" value="Premium">
+        <label for="premium">Premium</label>
+        <br><br>
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+            <option value="India">India</option>
+            <option value="Canada">Canada</option>
+            <option value="United States">United States</option>
+        </select>
+        <br><br>
+
+        <input type="submit" value="Register Now">
+
+    </fieldset>
+
+</form>
+
+</body>
+</html>

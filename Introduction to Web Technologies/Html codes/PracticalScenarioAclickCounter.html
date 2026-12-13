@@ -1,0 +1,13 @@
+<button id="add">+1</button>
+<p id="count">0</p>
+
+<script>
+    const button = document.querySelector("#add");
+    const display = document.querySelector("#count");
+    let count = 0;
+
+    button.addEventListener("click", () => {
+        count++;
+        display.textContent = count;
+    });
+</script>
