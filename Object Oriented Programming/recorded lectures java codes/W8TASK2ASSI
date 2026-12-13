@@ -1,0 +1,138 @@
+
+class Main {
+
+    // 1. Shared bounded queue
+    static class SharedQueue {
+        private final int[] buffer;
+        private int count = 0;
+        private int in = 0;
+        private int out = 0;
+
+        SharedQueue(int capacity) {
+            buffer = new int[capacity];
+        }
+
+        synchronized void produce(int item)
+                throws InterruptedException {
+
+            while (count == buffer.length) {
+                wait();
+            }
+
+            buffer[in] = item;
+            in = (in + 1) % buffer.length;
+            count++;
+
+            System.out.println("Produced: " + item);
+            notifyAll();
+        }
+
+        synchronized int consume()
+                throws InterruptedException {
+
+            while (count == 0) {
+                wait();
+            }
+
+            int item = buffer[out];
+            out = (out + 1) % buffer.length;
+            count--;
+
+            System.out.println("Consumed: " + item);
+            notifyAll();
+
+            return item;
+        }
+    }
+
+    // 2. Shared bank account
+    static class BankAccount {
+        private int balance = 1000;
+
+        synchronized void deposit(int amount) {
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        }
+
+        synchronized void withdraw(int amount) {
+            if (balance >= amount) {
+                balance -= amount;
+                System.out.println("Withdrawn: " + amount);
+            } else {
+                System.out.println("Insufficient balance");
+            }
+        }
+
+        synchronized int getBalance() {
+            return balance;
+        }
+    }
+
+    // 3. Main method
+    public static void main(String[] args) {
+
+        // Runnable: creating two threads
+        Runnable task1 = () ->
+            System.out.println("Thread 1 processing");
+
+        Runnable task2 = () ->
+            System.out.println("Thread 2 processing");
+
+        Thread t1 = new Thread(task1);
+        Thread t2 = new Thread(task2);
+
+        t1.start();
+        t2.start();
+
+        // Bank account synchronization
+        BankAccount account = new BankAccount();
+
+        Thread depositThread = new Thread(() ->
+            account.deposit(500)
+        );
+
+        Thread withdrawThread = new Thread(() ->
+            account.withdraw(200)
+        );
+
+        depositThread.start();
+        withdrawThread.start();
+
+        try {
+            depositThread.join();
+            withdrawThread.join();
+
+            System.out.println(
+                "Final balance: " + account.getBalance()
+            );
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Producer-consumer demonstration
+        SharedQueue queue = new SharedQueue(3);
+
+        Thread producer = new Thread(() -> {
+            try {
+                for (int i = 1; i <= 5; i++) {
+                    queue.produce(i);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        Thread consumer = new Thread(() -> {
+            try {
+                for (int i = 1; i <= 5; i++) {
+                    queue.consume();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        producer.start();
+        consumer.start();
+    }
+}

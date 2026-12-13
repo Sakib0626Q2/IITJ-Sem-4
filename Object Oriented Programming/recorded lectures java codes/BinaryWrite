@@ -1,0 +1,19 @@
+
+import java.io.*;
+
+class BinaryWrite {
+
+    public static void main(String args[]) throws IOException {
+
+        FileOutputStream fos =
+            new FileOutputStream("data.dat");
+
+        String text = "Java";
+
+        byte b[] = text.getBytes();
+
+        fos.write(b);
+
+        fos.close();
+    }
+}
